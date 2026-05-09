@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+  <p class="eyebrow">Suporte local</p>
+  <h1>Diagnostico do sistema</h1>
+  <p>Informacoes uteis para instalacao, suporte tecnico e validacao do executavel.</p>
+</section>
+
+<section class="table-panel support-panel">
+  <div class="support-grid">
+    <article>
+      <span>Produto</span>
+      <strong>{{ app_name }}</strong>
+    </article>
+    <article>
+      <span>Versao</span>
+      <strong>{{ app_version }}</strong>
+    </article>
+    <article>
+      <span>Pasta de dados</span>
+      <strong>{{ data_dir }}</strong>
+    </article>
+    <article>
+      <span>Logs</span>
+      <strong>{{ log_path }}</strong>
+    </article>
+    <article>
+      <span>Banco SQLite</span>
+      <strong>{{ database_path }}</strong>
+    </article>
+  </div>
+</section>
+{% endblock %}

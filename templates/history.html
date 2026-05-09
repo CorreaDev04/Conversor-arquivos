@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+  <p class="eyebrow">Operacao local</p>
+  <h1>Historico de conversoes</h1>
+  <p>Consulte os processamentos feitos neste computador.</p>
+  {% if history %}
+    <form class="inline-action" action="{{ url_for('clear_history_route') }}" method="post" data-confirm-message="Deseja apagar todo o historico de conversoes? Os arquivos ja convertidos nao serao apagados.">
+      <button class="danger-button" type="submit">Apagar historico</button>
+    </form>
+  {% endif %}
+</section>
+
+<section class="table-panel">
+  {% if history %}
+    <div class="responsive-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Arquivo</th>
+            <th>Conversao</th>
+            <th>Status</th>
+            <th>Resultado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in history %}
+            <tr>
+              <td>{{ item.created_at }}</td>
+              <td>{{ item.original_name }}</td>
+              <td>{{ item.conversion_type }}</td>
+              <td>
+                <span class="badge {{ 'badge-ok' if item.status == 'Sucesso' else 'badge-fail' }}">
+                  {{ item.status }}
+                </span>
+              </td>
+              <td>
+                {% if item.output_name %}
+                  <a class="table-link" href="{{ url_for('download', filename=item.output_name) }}">Download</a>
+                {% else %}
+                  {{ item.message }}
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state large">
+      <strong>Nenhum registro encontrado</strong>
+      <span>Execute uma conversao para alimentar o historico.</span>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

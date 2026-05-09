@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+*.spec.bak
+nexaflow_history.db
+.secret_key
+logs/
+uploads/*
+!uploads/.gitkeep
+outputs/*
+!outputs/.gitkeep

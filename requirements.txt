@@ -1,0 +1,7 @@
+Flask==3.0.3
+Werkzeug==3.0.3
+pdf2docx==0.5.8
+docx2pdf==0.1.8
+Pillow==10.4.0
+reportlab==4.2.2
+pyinstaller==6.10.0

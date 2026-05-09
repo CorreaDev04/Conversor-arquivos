@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">SaaS local para escritorio</p>
+    <h1>NexaFlow Converter</h1>
+    <p class="hero-text">
+      Converta arquivos em poucos cliques, mantenha um historico local e opere tudo no navegador, direto do seu computador.
+    </p>
+  </div>
+  <div class="status-panel">
+    <span class="status-pill">Localhost ativo</span>
+    <strong>{{ max_upload_mb }} MB</strong>
+    <small>limite por arquivo</small>
+  </div>
+</section>
+
+<section class="workspace-grid">
+  <form class="converter-card" action="{{ url_for('convert') }}" method="post" enctype="multipart/form-data" data-converter-form>
+    <div class="section-heading">
+      <span class="step">01</span>
+      <div>
+        <h2>Nova conversao</h2>
+        <p>Selecione o arquivo, escolha o formato de saida e execute.</p>
+      </div>
+    </div>
+
+    <label class="dropzone" for="file" data-dropzone>
+      <input id="file" name="file" type="file" required data-file-input>
+      <span class="upload-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="img">
+          <path d="M12 3l4 4h-3v7h-2V7H8l4-4z"></path>
+          <path d="M5 15h2v4h10v-4h2v6H5v-6z"></path>
+        </svg>
+      </span>
+      <strong data-file-name>Arraste ou escolha um arquivo</strong>
+      <small>PDF, DOCX, JPG, PNG, WEBP, BMP ou TXT</small>
+    </label>
+
+    <div class="field-group">
+      <label for="conversion_type">Tipo de conversao</label>
+      <select id="conversion_type" name="conversion_type" required>
+        {% for key, item in conversions.items() %}
+          <option value="{{ key }}">{{ item.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button class="primary-button" type="submit" data-submit-button>
+      <span>Converter arquivo</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M13 5l7 7-7 7v-4H4v-6h9V5z"></path>
+      </svg>
+    </button>
+  </form>
+
+  <aside class="info-panel">
+    <div class="section-heading">
+      <span class="step">02</span>
+      <div>
+        <h2>Historico recente</h2>
+        <p>Registros salvos localmente em SQLite.</p>
+      </div>
+    </div>
+
+    <div class="history-list">
+      {% if history %}
+        {% for item in history %}
+          <article class="history-item">
+            <div>
+              <strong>{{ item.original_name }}</strong>
+              <span>{{ item.conversion_type }} • {{ item.created_at }}</span>
+            </div>
+            <em class="{{ 'ok' if item.status == 'Sucesso' else 'fail' }}">{{ item.status }}</em>
+          </article>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state">
+          <strong>Nenhuma conversao ainda</strong>
+          <span>Os arquivos processados aparecerao aqui.</span>
+        </div>
+      {% endif %}
+    </div>
+  </aside>
+</section>
+{% endblock %}

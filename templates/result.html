@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="result-view">
+  <div class="result-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24">
+      <path d="M9.2 16.6L4.9 12.3l1.4-1.4 2.9 2.9 8.5-8.5 1.4 1.4-9.9 9.9z"></path>
+    </svg>
+  </div>
+  <p class="eyebrow">Conversao concluida</p>
+  <h1>Arquivo pronto para download</h1>
+  <p>{{ original_name }} foi processado como {{ conversion_label }}.</p>
+  <div class="result-actions">
+    <a class="primary-button" href="{{ url_for('download', filename=output_name) }}">
+      <span>Baixar arquivo</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 4h2v8l3-3 1.4 1.4L12 15.8l-5.4-5.4L8 9l3 3V4z"></path>
+        <path d="M5 18h14v2H5v-2z"></path>
+      </svg>
+    </a>
+    <a class="secondary-button" href="{{ url_for('index') }}">Nova conversao</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="result-view">
+  <div class="result-icon error" aria-hidden="true">
+    <svg viewBox="0 0 24 24">
+      <path d="M11 7h2v7h-2V7z"></path>
+      <path d="M11 16h2v2h-2v-2z"></path>
+      <path d="M12 2L1 21h22L12 2zm0 4.1L19.5 19h-15L12 6.1z"></path>
+    </svg>
+  </div>
+  <p class="eyebrow">NexaFlow Converter</p>
+  <h1>{{ title }}</h1>
+  <p>{{ message }}</p>
+  <div class="result-actions">
+    <a class="primary-button" href="{{ url_for('index') }}">Voltar ao conversor</a>
+    <a class="secondary-button" href="{{ url_for('support') }}">Suporte</a>
+  </div>
+</section>
+{% endblock %}

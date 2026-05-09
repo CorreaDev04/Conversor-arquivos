@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="Pagina inicial">
+        <span class="brand-mark">N</span>
+        <span>
+          <strong>NexaFlow</strong>
+          <small>Converter</small>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="{{ url_for('index') }}">Conversor</a>
+        <a href="{{ url_for('history') }}">Historico</a>
+        <a href="{{ url_for('support') }}">Suporte</a>
+      </nav>
+    </header>
+
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <section class="alerts" aria-live="polite">
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">
+                <span class="alert-dot"></span>
+                <span>{{ message }}</span>
+              </div>
+            {% endfor %}
+          </section>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
